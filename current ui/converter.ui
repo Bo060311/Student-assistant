@@ -1,0 +1,776 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>850</width>
+    <height>550</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Curator - Unit Converter</string>
+  </property>
+  <property name="styleSheet">
+   <string>
+    QMainWindow { background-color: #000000; }
+    QWidget#sidebarWidget { 
+        background-color: #161616; 
+        border-right: 1px solid #252525;
+    }
+    QWidget#mainContentWidget { background-color: #000000; }
+    
+    QLabel#lblTitle { color: #ffffff; font-weight: bold; font-size: 18px; border: none; }
+    QLabel#lblSubtitle { color: #aaaaaa; font-size: 11px; border: none; }
+    
+    QPushButton.SidebarButton {
+        background-color: transparent;
+        color: #dddddd;
+        text-align: left;
+        padding-left: 15px;
+        font-size: 13px;
+        border-radius: 8px;
+        border: none;
+    }
+    QPushButton.SidebarButton:hover { background-color: #222222; color: #ffffff; }
+    QPushButton.SidebarButton:checked { background-color: #2d2d2d; color: #ffffff; font-weight: bold; }
+    
+    QLabel#lblHeaderTitle { color: #ffffff; font-size: 32px; font-weight: bold; }
+    QLabel#lblHeaderMode { color: #888888; font-size: 10px; letter-spacing: 1px; }
+    
+    QFrame.ConvertBox { background-color: #181818; border-radius: 12px; border: 1px solid #222222; }
+    QLabel.BoxLabel { color: #888888; font-size: 10px; font-weight: bold; letter-spacing: 1px; }
+    
+    QLineEdit.ValueInput {
+        background-color: transparent;
+        border: none;
+        color: #ffffff;
+        font-size: 64px;
+        font-weight: bold;
+    }
+    
+    QComboBox.UnitSelect {
+        background-color: transparent;
+        color: #ffffff;
+        border: none;
+        font-size: 14px;
+    }
+    QComboBox.UnitSelect::drop-down { border: none; }
+    
+    QPushButton.SwapBtn {
+        background-color: #ffffff;
+        color: #000000;
+        border-radius: 20px;
+        font-size: 18px;
+        font-weight: bold;
+        border: none;
+    }
+    QPushButton.SwapBtn:hover { background-color: #eeeeee; }
+   </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="horizontalLayout_main">
+    <property name="spacing"><number>0</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+    
+    <item>
+     <widget class="QWidget" name="sidebarWidget">
+      <property name="minimumSize"><size><width>230</width><height>0</height></size></property>
+      <property name="maximumSize"><size><width>230</width><height>16777215</height></size></property>
+      <layout class="QVBoxLayout" name="verticalLayout_sidebar">
+       <property name="spacing"><number>12</number></property>
+       <property name="leftMargin"><number>20</number></property>
+       <property name="topMargin"><number>30</number></property>
+       <property name="rightMargin"><number>20</number></property>
+       <property name="bottomMargin"><number>20</number></property>
+       
+       <item>
+        <layout class="QVBoxLayout" name="verticalLayout_titles">
+         <property name="spacing"><number>2</number></property>
+         <item>
+          <widget class="QLabel" name="lblTitle">
+           <property name="text"><string>Curator</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="lblSubtitle">
+           <property name="text"><string>Academic Unit Converter</string></property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       
+       <item>
+        <spacer name="verticalSpacer_top">
+         <property name="orientation"><enum>Qt::Vertical</enum></property>
+         <property name="sizeHint"><size><width>20</width><height>25</height></size></property>
+        </spacer>
+       </item>
+
+       <item>
+        <widget class="QPushButton" name="btnMenuLength">
+         <property name="text"><string>📏   Length</string></property>
+         <property name="class"><string>SidebarButton</string></property>
+         <property name="checkable"><bool>true</bool></property>
+         <property name="checked"><bool>true</bool></property>
+         <property name="autoExclusive"><bool>true</bool></property>
+         <property name="minimumSize"><size><width>0</width><height>42</height></size></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnMenuWeight">
+         <property name="text"><string>⚖️   Weight</string></property>
+         <property name="class"><string>SidebarButton</string></property>
+         <property name="checkable"><bool>true</bool></property>
+         <property name="autoExclusive"><bool>true</bool></property>
+         <property name="minimumSize"><size><width>0</width><height>42</height></size></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnMenuTemp">
+         <property name="text"><string>🌡️   Temperature</string></property>
+         <property name="class"><string>SidebarButton</string></property>
+         <property name="checkable"><bool>true</bool></property>
+         <property name="autoExclusive"><bool>true</bool></property>
+         <property name="minimumSize"><size><width>0</width><height>42</height></size></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnMenuArea">
+         <property name="text"><string>📐   Area</string></property>
+         <property name="class"><string>SidebarButton</string></property>
+         <property name="checkable"><bool>true</bool></property>
+         <property name="autoExclusive"><bool>true</bool></property>
+         <property name="minimumSize"><size><width>0</width><height>42</height></size></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnMenuVolume">
+         <property name="text"><string>🧊   Volume</string></property>
+         <property name="class"><string>SidebarButton</string></property>
+         <property name="checkable"><bool>true</bool></property>
+         <property name="autoExclusive"><bool>true</bool></property>
+         <property name="minimumSize"><size><width>0</width><height>42</height></size></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnMenuSpeed">
+         <property name="text"><string>⏱️   Speed</string></property>
+         <property name="class"><string>SidebarButton</string></property>
+         <property name="checkable"><bool>true</bool></property>
+         <property name="autoExclusive"><bool>true</bool></property>
+         <property name="minimumSize"><size><width>0</width><height>42</height></size></property>
+        </widget>
+       </item>
+       
+       <item>
+        <spacer name="verticalSpacer_bottom">
+         <property name="orientation"><enum>Qt::Vertical</enum></property>
+         <property name="sizeHint"><size><width>20</width><height>40</height></size></property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+    <item>
+     <widget class="QWidget" name="mainContentWidget">
+      <layout class="QVBoxLayout" name="verticalLayout_main">
+       <property name="leftMargin"><number>40</number></property>
+       <property name="topMargin"><number>30</number></property>
+       <property name="rightMargin"><number>40</number></property>
+       <property name="bottomMargin"><number>40</number></property>
+       
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_header">
+         <item>
+          <widget class="QLabel" name="lblHeaderTitle">
+           <property name="text"><string>Length</string></property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer_header">
+           <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QLabel" name="lblHeaderMode">
+           <property name="text"><string>SELECTED MODE</string></property>
+           <property name="alignment"><set>Qt::AlignRight|Qt::AlignVCenter</set></property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+
+       <item>
+        <spacer name="verticalSpacer_header"><property name="sizeHint"><size><width>20</width><height>25</height></size></property></spacer>
+       </item>
+
+       <item>
+        <widget class="QStackedWidget" name="stackedWidget">
+         <property name="currentIndex"><number>0</number></property>
+         
+         <widget class="QWidget" name="page_length">
+          <layout class="QVBoxLayout" name="verticalLayout_len">
+           <property name="spacing"><number>0</number></property>
+           <property name="leftMargin"><number>0</number></property>
+           <property name="topMargin"><number>0</number></property>
+           <property name="rightMargin"><number>0</number></property>
+           <property name="bottomMargin"><number>0</number></property>
+           <item>
+            <widget class="QFrame" name="frameInput_len">
+             <property name="class"><string>ConvertBox</string></property>
+             <property name="maximumSize"><size><width>650</width><height>165</height></size></property>
+             <layout class="QVBoxLayout" name="layout_in_len">
+              <property name="leftMargin"><number>25</number></property>
+              <property name="topMargin"><number>20</number></property>
+              <property name="rightMargin"><number>25</number></property>
+              <property name="bottomMargin"><number>20</number></property>
+              <item>
+               <layout class="QHBoxLayout" name="top_in_len">
+                <item><widget class="QLabel" name="lblIn_len"><property name="text"><string>INPUT</string></property><property name="class"><string>BoxLabel</string></property></widget></item>
+                <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+                <item>
+                 <widget class="QComboBox" name="combo_in_len">
+                  <property name="class"><string>UnitSelect</string></property>
+                  <item><property name="text"><string>Meters</string></property></item>
+                  <item><property name="text"><string>Centimeters</string></property></item>
+                  <item><property name="text"><string>Kilometers</string></property></item>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="txt_input_length">
+                <property name="text"><string>1.00</string></property>
+                <property name="class"><string>ValueInput</string></property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="layoutSwap_len">
+             <property name="topMargin"><number>-20</number></property>
+             <property name="bottomMargin"><number>-20</number></property>
+             <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+             <item>
+              <widget class="QPushButton" name="btn_swap_length">
+               <property name="text"><string>⇅</string></property>
+               <property name="class"><string>SwapBtn</string></property>
+               <property name="minimumSize"><size><width>40</width><height>40</height></size></property>
+               <property name="maximumSize"><size><width>40</width><height>40</height></size></property>
+               <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+              </widget>
+             </item>
+             <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QFrame" name="frameOutput_len">
+             <property name="class"><string>ConvertBox</string></property>
+             <property name="maximumSize"><size><width>650</width><height>165</height></size></property>
+             <layout class="QVBoxLayout" name="layout_out_len">
+              <property name="leftMargin"><number>25</number></property>
+              <property name="topMargin"><number>20</number></property>
+              <property name="rightMargin"><number>25</number></property>
+              <property name="bottomMargin"><number>20</number></property>
+              <item>
+               <layout class="QHBoxLayout" name="top_out_len">
+                <item><widget class="QLabel" name="lblOut_len"><property name="text"><string>OUTPUT</string></property><property name="class"><string>BoxLabel</string></property></widget></item>
+                <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+                <item>
+                 <widget class="QComboBox" name="combo_out_len">
+                  <property name="class"><string>UnitSelect</string></property>
+                  <item><property name="text"><string>Feet</string></property></item>
+                  <item><property name="text"><string>Inches</string></property></item>
+                  <item><property name="text"><string>Miles</string></property></item>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="txt_output_length">
+                <property name="text"><string>3.28</string></property>
+                <property name="class"><string>ValueInput</string></property>
+                <property name="readOnly"><bool>true</bool></property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item><spacer><property name="orientation"><enum>Qt::Vertical</enum></property></spacer></item>
+          </layout>
+         </widget>
+
+         <widget class="QWidget" name="page_weight">
+          <layout class="QVBoxLayout" name="verticalLayout_wgt">
+           <property name="spacing"><number>0</number></property>
+           <property name="leftMargin"><number>0</number></property>
+           <property name="topMargin"><number>0</number></property>
+           <property name="rightMargin"><number>0</number></property>
+           <property name="bottomMargin"><number>0</number></property>
+           <item>
+            <widget class="QFrame" name="frameInput_wgt">
+             <property name="class"><string>ConvertBox</string></property>
+             <property name="maximumSize"><size><width>650</width><height>165</height></size></property>
+             <layout class="QVBoxLayout" name="layout_in_wgt">
+              <property name="leftMargin"><number>25</number></property>
+              <property name="topMargin"><number>20</number></property>
+              <property name="rightMargin"><number>25</number></property>
+              <property name="bottomMargin"><number>20</number></property>
+              <item>
+               <layout class="QHBoxLayout" name="top_in_wgt">
+                <item><widget class="QLabel" name="lblIn_wgt"><property name="text"><string>INPUT</string></property><property name="class"><string>BoxLabel</string></property></widget></item>
+                <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+                <item>
+                 <widget class="QComboBox" name="combo_in_wgt">
+                  <property name="class"><string>UnitSelect</string></property>
+                  <item><property name="text"><string>Kilograms</string></property></item>
+                  <item><property name="text"><string>Grams</string></property></item>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="txt_input_weight">
+                <property name="text"><string>1.00</string></property>
+                <property name="class"><string>ValueInput</string></property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="layoutSwap_wgt">
+             <property name="topMargin"><number>-20</number></property>
+             <property name="bottomMargin"><number>-20</number></property>
+             <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+             <item>
+              <widget class="QPushButton" name="btn_swap_weight">
+               <property name="text"><string>⇅</string></property>
+               <property name="class"><string>SwapBtn</string></property>
+               <property name="minimumSize"><size><width>40</width><height>40</height></size></property>
+               <property name="maximumSize"><size><width>40</width><height>40</height></size></property>
+               <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+              </widget>
+             </item>
+             <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QFrame" name="frameOutput_wgt">
+             <property name="class"><string>ConvertBox</string></property>
+             <property name="maximumSize"><size><width>650</width><height>165</height></size></property>
+             <layout class="QVBoxLayout" name="layout_out_wgt">
+              <property name="leftMargin"><number>25</number></property>
+              <property name="topMargin"><number>20</number></property>
+              <property name="rightMargin"><number>25</number></property>
+              <property name="bottomMargin"><number>20</number></property>
+              <item>
+               <layout class="QHBoxLayout" name="top_out_wgt">
+                <item><widget class="QLabel" name="lblOut_wgt"><property name="text"><string>OUTPUT</string></property><property name="class"><string>BoxLabel</string></property></widget></item>
+                <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+                <item>
+                 <widget class="QComboBox" name="combo_out_wgt">
+                  <property name="class"><string>UnitSelect</string></property>
+                  <item><property name="text"><string>Pounds</string></property></item>
+                  <item><property name="text"><string>Ounces</string></property></item>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="txt_output_weight">
+                <property name="text"><string>2.20</string></property>
+                <property name="class"><string>ValueInput</string></property>
+                <property name="readOnly"><bool>true</bool></property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item><spacer><property name="orientation"><enum>Qt::Vertical</enum></property></spacer></item>
+          </layout>
+         </widget>
+
+         <widget class="QWidget" name="page_temp">
+          <layout class="QVBoxLayout" name="verticalLayout_tmp">
+           <property name="spacing"><number>0</number></property>
+           <property name="leftMargin"><number>0</number></property>
+           <property name="topMargin"><number>0</number></property>
+           <property name="rightMargin"><number>0</number></property>
+           <property name="bottomMargin"><number>0</number></property>
+           <item>
+            <widget class="QFrame" name="frameInput_tmp">
+             <property name="class"><string>ConvertBox</string></property>
+             <property name="maximumSize"><size><width>650</width><height>165</height></size></property>
+             <layout class="QVBoxLayout" name="layout_in_tmp">
+              <property name="leftMargin"><number>25</number></property>
+              <property name="topMargin"><number>20</number></property>
+              <property name="rightMargin"><number>25</number></property>
+              <property name="bottomMargin"><number>20</number></property>
+              <item>
+               <layout class="QHBoxLayout" name="top_in_tmp">
+                <item><widget class="QLabel" name="lblIn_tmp"><property name="text"><string>INPUT</string></property><property name="class"><string>BoxLabel</string></property></widget></item>
+                <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+                <item>
+                 <widget class="QComboBox" name="combo_in_tmp">
+                  <property name="class"><string>UnitSelect</string></property>
+                  <item><property name="text"><string>Celsius</string></property></item>
+                  <item><property name="text"><string>Kelvin</string></property></item>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="txt_input_temp">
+                <property name="text"><string>0</string></property>
+                <property name="class"><string>ValueInput</string></property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="layoutSwap_tmp">
+             <property name="topMargin"><number>-20</number></property>
+             <property name="bottomMargin"><number>-20</number></property>
+             <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+             <item>
+              <widget class="QPushButton" name="btn_swap_temp">
+               <property name="text"><string>⇅</string></property>
+               <property name="class"><string>SwapBtn</string></property>
+               <property name="minimumSize"><size><width>40</width><height>40</height></size></property>
+               <property name="maximumSize"><size><width>40</width><height>40</height></size></property>
+               <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+              </widget>
+             </item>
+             <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QFrame" name="frameOutput_tmp">
+             <property name="class"><string>ConvertBox</string></property>
+             <property name="maximumSize"><size><width>650</width><height>165</height></size></property>
+             <layout class="QVBoxLayout" name="layout_out_tmp">
+              <property name="leftMargin"><number>25</number></property>
+              <property name="topMargin"><number>20</number></property>
+              <property name="rightMargin"><number>25</number></property>
+              <property name="bottomMargin"><number>20</number></property>
+              <item>
+               <layout class="QHBoxLayout" name="top_out_tmp">
+                <item><widget class="QLabel" name="lblOut_tmp"><property name="text"><string>OUTPUT</string></property><property name="class"><string>BoxLabel</string></property></widget></item>
+                <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+                <item>
+                 <widget class="QComboBox" name="combo_out_tmp">
+                  <property name="class"><string>UnitSelect</string></property>
+                  <item><property name="text"><string>Fahrenheit</string></property></item>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="txt_output_temp">
+                <property name="text"><string>32</string></property>
+                <property name="class"><string>ValueInput</string></property>
+                <property name="readOnly"><bool>true</bool></property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item><spacer><property name="orientation"><enum>Qt::Vertical</enum></property></spacer></item>
+          </layout>
+         </widget>
+
+         <widget class="QWidget" name="page_area">
+          <layout class="QVBoxLayout" name="verticalLayout_area">
+           <property name="spacing"><number>0</number></property>
+           <property name="leftMargin"><number>0</number></property>
+           <property name="topMargin"><number>0</number></property>
+           <property name="rightMargin"><number>0</number></property>
+           <property name="bottomMargin"><number>0</number></property>
+           <item>
+            <widget class="QFrame" name="frameInput_area">
+             <property name="class"><string>ConvertBox</string></property>
+             <property name="maximumSize"><size><width>650</width><height>165</height></size></property>
+             <layout class="QVBoxLayout" name="layout_in_area">
+              <property name="leftMargin"><number>25</number></property>
+              <property name="topMargin"><number>20</number></property>
+              <property name="rightMargin"><number>25</number></property>
+              <property name="bottomMargin"><number>20</number></property>
+              <item>
+               <layout class="QHBoxLayout" name="top_in_area">
+                <item><widget class="QLabel" name="lblIn_area"><property name="text"><string>INPUT</string></property><property name="class"><string>BoxLabel</string></property></widget></item>
+                <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+                <item>
+                 <widget class="QComboBox" name="combo_in_area">
+                  <property name="class"><string>UnitSelect</string></property>
+                  <item><property name="text"><string>Square Meters</string></property></item>
+                  <item><property name="text"><string>Hectares</string></property></item>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="txt_input_area">
+                <property name="text"><string>1.00</string></property>
+                <property name="class"><string>ValueInput</string></property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="layoutSwap_area">
+             <property name="topMargin"><number>-20</number></property>
+             <property name="bottomMargin"><number>-20</number></property>
+             <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+             <item>
+              <widget class="QPushButton" name="btn_swap_area">
+               <property name="text"><string>⇅</string></property>
+               <property name="class"><string>SwapBtn</string></property>
+               <property name="minimumSize"><size><width>40</width><height>40</height></size></property>
+               <property name="maximumSize"><size><width>40</width><height>40</height></size></property>
+               <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+              </widget>
+             </item>
+             <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QFrame" name="frameOutput_area">
+             <property name="class"><string>ConvertBox</string></property>
+             <property name="maximumSize"><size><width>650</width><height>165</height></size></property>
+             <layout class="QVBoxLayout" name="layout_out_area">
+              <property name="leftMargin"><number>25</number></property>
+              <property name="topMargin"><number>20</number></property>
+              <property name="rightMargin"><number>25</number></property>
+              <property name="bottomMargin"><number>20</number></property>
+              <item>
+               <layout class="QHBoxLayout" name="top_out_area">
+                <item><widget class="QLabel" name="lblOut_area"><property name="text"><string>OUTPUT</string></property><property name="class"><string>BoxLabel</string></property></widget></item>
+                <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+                <item>
+                 <widget class="QComboBox" name="combo_out_area">
+                  <property name="class"><string>UnitSelect</string></property>
+                  <item><property name="text"><string>Square Feet</string></property></item>
+                  <item><property name="text"><string>Acres</string></property></item>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="txt_output_area">
+                <property name="text"><string>10.76</string></property>
+                <property name="class"><string>ValueInput</string></property>
+                <property name="readOnly"><bool>true</bool></property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item><spacer><property name="orientation"><enum>Qt::Vertical</enum></property></spacer></item>
+          </layout>
+         </widget>
+
+         <widget class="QWidget" name="page_volume">
+          <layout class="QVBoxLayout" name="verticalLayout_vol">
+           <property name="spacing"><number>0</number></property>
+           <property name="leftMargin"><number>0</number></property>
+           <property name="topMargin"><number>0</number></property>
+           <property name="rightMargin"><number>0</number></property>
+           <property name="bottomMargin"><number>0</number></property>
+           <item>
+            <widget class="QFrame" name="frameInput_vol">
+             <property name="class"><string>ConvertBox</string></property>
+             <property name="maximumSize"><size><width>650</width><height>165</height></size></property>
+             <layout class="QVBoxLayout" name="layout_in_vol">
+              <property name="leftMargin"><number>25</number></property>
+              <property name="topMargin"><number>20</number></property>
+              <property name="rightMargin"><number>25</number></property>
+              <property name="bottomMargin"><number>20</number></property>
+              <item>
+               <layout class="QHBoxLayout" name="top_in_vol">
+                <item><widget class="QLabel" name="lblIn_vol"><property name="text"><string>INPUT</string></property><property name="class"><string>BoxLabel</string></property></widget></item>
+                <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+                <item>
+                 <widget class="QComboBox" name="combo_in_vol">
+                  <property name="class"><string>UnitSelect</string></property>
+                  <item><property name="text"><string>Liters</string></property></item>
+                  <item><property name="text"><string>Milliliters</string></property></item>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="txt_input_volume">
+                <property name="text"><string>1.00</string></property>
+                <property name="class"><string>ValueInput</string></property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="layoutSwap_vol">
+             <property name="topMargin"><number>-20</number></property>
+             <property name="bottomMargin"><number>-20</number></property>
+             <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+             <item>
+              <widget class="QPushButton" name="btn_swap_volume">
+               <property name="text"><string>⇅</string></property>
+               <property name="class"><string>SwapBtn</string></property>
+               <property name="minimumSize"><size><width>40</width><height>40</height></size></property>
+               <property name="maximumSize"><size><width>40</width><height>40</height></size></property>
+               <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+              </widget>
+             </item>
+             <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QFrame" name="frameOutput_vol">
+             <property name="class"><string>ConvertBox</string></property>
+             <property name="maximumSize"><size><width>650</width><height>165</height></size></property>
+             <layout class="QVBoxLayout" name="layout_out_vol">
+              <property name="leftMargin"><number>25</number></property>
+              <property name="topMargin"><number>20</number></property>
+              <property name="rightMargin"><number>25</number></property>
+              <property name="bottomMargin"><number>20</number></property>
+              <item>
+               <layout class="QHBoxLayout" name="top_out_vol">
+                <item><widget class="QLabel" name="lblOut_vol"><property name="text"><string>OUTPUT</string></property><property name="class"><string>BoxLabel</string></property></widget></item>
+                <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+                <item>
+                 <widget class="QComboBox" name="combo_out_vol">
+                  <property name="class"><string>UnitSelect</string></property>
+                  <item><property name="text"><string>Gallons</string></property></item>
+                  <item><property name="text"><string>Fluid Ounces</string></property></item>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="txt_output_volume">
+                <property name="text"><string>0.26</string></property>
+                <property name="class"><string>ValueInput</string></property>
+                <property name="readOnly"><bool>true</bool></property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item><spacer><property name="orientation"><enum>Qt::Vertical</enum></property></spacer></item>
+          </layout>
+         </widget>
+
+         <widget class="QWidget" name="page_speed">
+          <layout class="QVBoxLayout" name="verticalLayout_spd">
+           <property name="spacing"><number>0</number></property>
+           <property name="leftMargin"><number>0</number></property>
+           <property name="topMargin"><number>0</number></property>
+           <property name="rightMargin"><number>0</number></property>
+           <property name="bottomMargin"><number>0</number></property>
+           <item>
+            <widget class="QFrame" name="frameInput_spd">
+             <property name="class"><string>ConvertBox</string></property>
+             <property name="maximumSize"><size><width>650</width><height>165</height></size></property>
+             <layout class="QVBoxLayout" name="layout_in_spd">
+              <property name="leftMargin"><number>25</number></property>
+              <property name="topMargin"><number>20</number></property>
+              <property name="rightMargin"><number>25</number></property>
+              <property name="bottomMargin"><number>20</number></property>
+              <item>
+               <layout class="QHBoxLayout" name="top_in_spd">
+                <item><widget class="QLabel" name="lblIn_spd"><property name="text"><string>INPUT</string></property><property name="class"><string>BoxLabel</string></property></widget></item>
+                <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+                <item>
+                 <widget class="QComboBox" name="combo_in_spd">
+                  <property name="class"><string>UnitSelect</string></property>
+                  <item><property name="text"><string>Meters / Sec</string></property></item>
+                  <item><property name="text"><string>Km / Hour</string></property></item>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="txt_input_speed">
+                <property name="text"><string>1.00</string></property>
+                <property name="class"><string>ValueInput</string></property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="layoutSwap_spd">
+             <property name="topMargin"><number>-20</number></property>
+             <property name="bottomMargin"><number>-20</number></property>
+             <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+             <item>
+              <widget class="QPushButton" name="btn_swap_speed">
+               <property name="text"><string>⇅</string></property>
+               <property name="class"><string>SwapBtn</string></property>
+               <property name="minimumSize"><size><width>40</width><height>40</height></size></property>
+               <property name="maximumSize"><size><width>40</width><height>40</height></size></property>
+               <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+              </widget>
+             </item>
+             <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QFrame" name="frameOutput_spd">
+             <property name="class"><string>ConvertBox</string></property>
+             <property name="maximumSize"><size><width>650</width><height>165</height></size></property>
+             <layout class="QVBoxLayout" name="layout_out_spd">
+              <property name="leftMargin"><number>25</number></property>
+              <property name="topMargin"><number>20</number></property>
+              <property name="rightMargin"><number>25</number></property>
+              <property name="bottomMargin"><number>20</number></property>
+              <item>
+               <layout class="QHBoxLayout" name="top_out_spd">
+                <item><widget class="QLabel" name="lblOut_spd"><property name="text"><string>OUTPUT</string></property><property name="class"><string>BoxLabel</string></property></widget></item>
+                <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+                <item>
+                 <widget class="QComboBox" name="combo_out_spd">
+                  <property name="class"><string>UnitSelect</string></property>
+                  <item><property name="text"><string>Miles / Hour</string></property></item>
+                  <item><property name="text"><string>Knots</string></property></item>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="txt_output_speed">
+                <property name="text"><string>2.23</string></property>
+                <property name="class"><string>ValueInput</string></property>
+                <property name="readOnly"><bool>true</bool></property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item><spacer><property name="orientation"><enum>Qt::Vertical</enum></property></spacer></item>
+          </layout>
+         </widget>
+
+        </widget>
+       </item>
+
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

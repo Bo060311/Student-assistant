@@ -1,0 +1,619 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MenuWindow</class>
+ <widget class="QMainWindow" name="MenuWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1100</width>
+    <height>750</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Academic Curator - Workspace</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+    QMainWindow#MenuWindow { background-color: #0F0F0F; }
+    QWidget#centralwidget { background-color: #0F0F0F; }
+    
+    /* Sidebar Styling */
+    QWidget#sidebar { 
+        background-color: #141414;
+        border-right: 1px solid #222222;
+    }
+    QLabel#Logo { 
+        color: #FFFFFF;
+        font-family: 'Playfair Display', 'Segoe UI'; 
+        font-size: 15pt; 
+        font-weight: bold; 
+    }
+    
+    /* Sidebar Navigation Buttons */
+    QPushButton.nav-btn {
+        color: #888888;
+        font-family: 'Segoe UI';
+        font-size: 11pt;
+        text-align: left;
+        padding: 10px 15px;
+        border: none;
+        background: transparent;
+    }
+    QPushButton.nav-btn:hover {
+        color: #FFFFFF;
+        background-color: #1A1A1A;
+        border-radius: 4px;
+    }
+    QPushButton.nav-btn:checked {
+        color: #FFFFFF;
+        font-weight: bold;
+        background-color: #1A1A1A;
+        border-radius: 4px;
+    }
+
+    /* Style riêng cho các nút mở Tool (Ô vuông nhỏ bo tròn góc tinh tế) */
+    QToolButton.tool-btn {
+        background-color: #141414;
+        border: 1px solid #222222;
+        border-radius: 16px; /* Bo tròn góc mềm mại */
+        color: #E0E0E0;
+        font-family: 'Segoe UI';
+        font-size: 10pt;
+        font-weight: 500;
+        padding: 10px;
+    }
+    QToolButton.tool-btn:hover {
+        background-color: #1A1A1A;
+        border: 1px solid #8B4513; /* Đổi viền sang màu nâu gỗ khi hover nhẹ */
+        color: #FFFFFF;
+    }
+    QToolButton.tool-btn:pressed {
+        background-color: #0F0F0F;
+    }
+    
+    /* Main Content Area Labels */
+    QLabel#sectionTitle, QLabel#chatTitle, QLabel#toolsTitle {
+        color: #FFFFFF;
+        font-family: 'Playfair Display', 'Segoe UI';
+        font-size: 28pt;
+        font-weight: bold;
+    }
+    QLabel#sectionSub, QLabel#chatSub, QLabel#toolsSub {
+        color: #666666;
+        font-family: 'Segoe UI';
+        font-size: 11pt;
+    }
+    
+    /* Input Elements styling */
+    QLineEdit {
+        background-color: #1A1A1A;
+        border: 1px solid #333333;
+        border-radius: 6px;
+        color: #FFFFFF;
+        padding: 12px;
+        font-family: 'Segoe UI';
+        font-size: 11pt;
+    }
+    QLineEdit:focus {
+        border: 1px solid #8B4513;
+    }
+    
+    /* Chat View Area */
+    QTextEdit#chatView {
+        background-color: #141414;
+        border: 1px solid #222222;
+        border-radius: 8px;
+        color: #E0E0E0;
+        padding: 15px;
+        font-family: 'Segoe UI';
+        font-size: 11pt;
+    }
+    
+    /* Buttons */
+    QPushButton#btnSendChat, QPushButton#btnAddTask {
+        background-color: #FFFFFF;
+        color: #000000;
+        border-radius: 6px;
+        font-weight: bold;
+        font-family: 'Segoe UI';
+        font-size: 10pt;
+    }
+    QPushButton#btnSendChat:hover, QPushButton#btnAddTask:hover {
+        background-color: #E0E0E0;
+    }
+    
+    /* QListWidget Tasks */
+    QListWidget#listWidgetTasks {
+        background-color: transparent;
+        border: none;
+        outline: 0;
+        padding-right: 5px;
+    }
+    QListWidget#listWidgetTasks::item {
+        background-color: #141414;
+        border: 1px solid #222222;
+        border-radius: 6px;
+        color: #E0E0E0;
+        padding: 12px 15px;
+        margin-bottom: 8px;
+    }
+    QListWidget#listWidgetTasks::item:hover {
+        background-color: #1A1A1A;
+        border: 1px solid #333333;
+        color: #FFFFFF;
+    }
+    QListWidget#listWidgetTasks::item:selected,
+    QListWidget#listWidgetTasks::item:selected:hover {
+        background-color: #1A1A1A;
+        border: 1px solid #8B4513;
+        color: #FFFFFF;
+    }
+    
+    /* Profile Section */
+    QWidget#profileWidget {
+        border-top: 1px solid #222222;
+        padding-top: 15px;
+    }
+    QLabel#profileName {
+        color: #FFFFFF;
+        font-family: 'Segoe UI';
+        font-weight: bold;
+        font-size: 10pt;
+    }
+    QLabel#profileRole {
+        color: #555555;
+        font-family: 'Segoe UI';
+        font-size: 8pt;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    QPushButton#btnLogout {
+        color: #AA4444;
+        font-family: 'Segoe UI';
+        font-size: 9pt;
+        text-align: left;
+        border: none;
+        background: transparent;
+        padding: 4px 0px;
+    }
+    QPushButton#btnLogout:hover {
+        color: #FF5555;
+        text-decoration: underline;
+    }
+   </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="mainHorizontalLayout">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <layout class="QVBoxLayout" name="sidebarLayout">
+      <property name="spacing">
+       <number>8</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="Logo">
+        <property name="text">
+         <string>Student assistant</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="vsLogo">
+        <property name="orientation">
+         <enum>Qt::Vertical</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>20</width>
+          <height>35</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnTasks">
+        <property name="text">
+         <string>Tasks</string>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+        <property name="autoExclusive">
+         <bool>true</bool>
+        </property>
+        <property name="class" stdset="0">
+         <string>nav-btn</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnChat">
+        <property name="text">
+         <string>Chat with AI</string>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+        <property name="autoExclusive">
+         <bool>true</bool>
+        </property>
+        <property name="class" stdset="0">
+         <string>nav-btn</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnTools">
+        <property name="text">
+         <string>Tools</string>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+        <property name="autoExclusive">
+         <bool>true</bool>
+        </property>
+        <property name="class" stdset="0">
+         <string>nav-btn</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="vsSidebar">
+        <property name="orientation">
+         <enum>Qt::Vertical</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>20</width>
+          <height>40</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QWidget" name="profileWidget" native="true">
+        <layout class="QVBoxLayout" name="profileLayout">
+         <item>
+          <widget class="QLabel" name="profileName">
+           <property name="text">
+            <string>User name</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="profileRole">
+           <property name="text">
+            <string>Independant student</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnLogout">
+           <property name="text">
+            <string>Log out</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QStackedWidget" name="stackedWidget">
+      <property name="currentIndex">
+       <number>2</number>
+      </property>
+      <widget class="QWidget" name="pageTasks">
+       <layout class="QVBoxLayout" name="pageTasksLayout">
+        <property name="leftMargin">
+         <number>50</number>
+        </property>
+        <property name="topMargin">
+         <number>45</number>
+        </property>
+        <property name="rightMargin">
+         <number>50</number>
+        </property>
+        <property name="bottomMargin">
+         <number>40</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="sectionTitle">
+          <property name="text">
+           <string>Daily Tasks</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="sectionSub">
+          <property name="text">
+           <string>Manage and track your ongoing academic research milestones.</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="taskInputLayout">
+          <item>
+           <widget class="QLineEdit" name="inputTaskTitle">
+            <property name="placeholderText">
+             <string>Tên công việc...</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="inputTaskDesc">
+            <property name="placeholderText">
+             <string>Mô tả ngắn gọn...</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="inputTaskDate">
+            <property name="maximumSize">
+             <size>
+              <width>150</width>
+              <height>16777215</height>
+             </size>
+            </property>
+            <property name="placeholderText">
+             <string>Hạn chót...</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnAddTask">
+            <property name="minimumSize">
+             <size>
+              <width>110</width>
+              <height>43</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Thêm Task</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QListWidget" name="listWidgetTasks"/>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="pageChat">
+       <layout class="QVBoxLayout" name="pageChatLayout">
+        <property name="leftMargin">
+         <number>50</number>
+        </property>
+        <property name="topMargin">
+         <number>45</number>
+        </property>
+        <property name="rightMargin">
+         <number>50</number>
+        </property>
+        <property name="bottomMargin">
+         <number>40</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="chatTitle">
+          <property name="text">
+           <string>Chat with AI</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="chatSub">
+          <property name="text">
+           <string>Your automated research assistant.</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QTextEdit" name="chatView">
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="chatInputLayout">
+          <item>
+           <widget class="QLineEdit" name="inputChat">
+            <property name="placeholderText">
+             <string>Ask anything...</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnSendChat">
+            <property name="minimumSize">
+             <size>
+              <width>90</width>
+              <height>43</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Send</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="pageTools">
+       <layout class="QVBoxLayout" name="toolsVerticalLayout">
+        <property name="leftMargin">
+         <number>50</number>
+        </property>
+        <property name="topMargin">
+         <number>45</number>
+        </property>
+        <property name="rightMargin">
+         <number>50</number>
+        </property>
+        <property name="bottomMargin">
+         <number>40</number>
+        </property>
+        <item>
+         <layout class="QVBoxLayout" name="toolsTitleGroup">
+          <property name="spacing">
+           <number>6</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="toolsTitle">
+            <property name="text">
+             <string>Academic Tools</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="toolsSub">
+            <property name="text">
+             <string>Quick access to essential academic utilities and calculators.</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <spacer name="spacerAboveButtons">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeType">
+           <enum>QSizePolicy::Fixed</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>35</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="toolsHorizontalContainer">
+          <property name="spacing">
+           <number>20</number>
+          </property>
+          <item>
+           <widget class="QToolButton" name="btnCalculator">
+            <property name="minimumSize">
+             <size>
+              <width>90</width>
+              <height>90</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>90</width>
+              <height>90</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Máy tính</string>
+            </property>
+            <property name="iconSize">
+             <size>
+              <width>32</width>
+              <height>32</height>
+             </size>
+            </property>
+            <property name="toolButtonStyle">
+             <enum>Qt::ToolButtonTextUnderIcon</enum>
+            </property>
+            <property name="class" stdset="0">
+             <string>tool-btn</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QToolButton" name="btnUnitConverter">
+            <property name="minimumSize">
+             <size>
+              <width>90</width>
+              <height>90</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>90</width>
+              <height>90</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Đổi đơn vị</string>
+            </property>
+            <property name="iconSize">
+             <size>
+              <width>32</width>
+              <height>32</height>
+             </size>
+            </property>
+            <property name="toolButtonStyle">
+             <enum>Qt::ToolButtonTextUnderIcon</enum>
+            </property>
+            <property name="class" stdset="0">
+             <string>tool-btn</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalToolSpacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <spacer name="toolsSpacer">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SignInWindow</class>
+ <widget class="QMainWindow" name="SignInWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>800</width>
+    <height>750</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Academic Curator - Sign In</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+    QMainWindow#SignInWindow { background-color: #0F0F0F; }
+    QLabel { color: #888888; font-family: 'Segoe UI'; }
+    #Title { color: #FFFFFF; font-size: 42pt; font-weight: bold; }
+    #Logo { color: #FFFFFF; font-size: 14pt; font-weight: bold; }
+    QLineEdit {
+        background-color: #1A1A1A; border: 1px solid #333; border-radius: 4px;
+        color: #FFF; padding: 10px; font-family: 'Segoe UI';
+    }
+    QPushButton#signin {
+        background-color: #FFF; color: #000; border-radius: 4px;
+        font-weight: bold; font-size: 11pt; padding: 10px;
+    }
+    #SmallCaps { font-size: 8pt; font-weight: bold; letter-spacing: 1px; color: #888; }
+   </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout_main">
+    <property name="leftMargin">
+     <number>40</number>
+    </property>
+    <property name="topMargin">
+     <number>30</number>
+    </property>
+    <property name="rightMargin">
+     <number>40</number>
+    </property>
+    <property name="bottomMargin">
+     <number>30</number>
+    </property>
+    <item>
+     <layout class="QHBoxLayout" name="headerLayout">
+      <item>
+       <widget class="QLabel" name="Logo">
+        <property name="text">
+         <string>Student assistant</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="hs1">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnNavIn">
+        <property name="styleSheet">
+         <string>color:white; border:none; border-bottom:2px solid white; font-weight:bold; padding-bottom:4px;</string>
+        </property>
+        <property name="text">
+         <string>Sign In</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="goto_signup">
+        <property name="styleSheet">
+         <string>color:#555; border:none; padding-bottom:4px;</string>
+        </property>
+        <property name="text">
+         <string>Sign Up</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <spacer name="vs1">
+      <property name="orientation">
+       <enum>Qt::Vertical</enum>
+      </property>
+      <property name="sizeHint" stdset="0">
+       <size>
+        <width>20</width>
+        <height>40</height>
+       </size>
+      </property>
+     </spacer>
+    </item>
+    <item>
+     <layout class="QVBoxLayout" name="centerFormLayout">
+      <property name="spacing">
+       <number>15</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="Title">
+        <property name="text">
+         <string>Welcome Back.</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="Sub">
+        <property name="text">
+         <string>Continue your academic journey in the curated space.</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="vs3">
+        <property name="orientation">
+         <enum>Qt::Vertical</enum>
+        </property>
+        <property name="sizeType">
+         <enum>QSizePolicy::Fixed</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>20</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <layout class="QVBoxLayout" name="formContentLayout">
+        <property name="spacing">
+         <number>15</number>
+        </property>
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="SmallCaps">
+          <property name="text">
+           <string>UNIVERSITY EMAIL</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLineEdit" name="email">
+          <property name="minimumSize">
+           <size>
+            <width>380</width>
+            <height>40</height>
+           </size>
+          </property>
+          <property name="placeholderText">
+           <string>student@university.edu</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="SmallCaps_2">
+          <property name="text">
+           <string>ACCESS KEY</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLineEdit" name="password">
+          <property name="minimumSize">
+           <size>
+            <width>380</width>
+            <height>40</height>
+           </size>
+          </property>
+          <property name="echoMode">
+           <enum>QLineEdit::Password</enum>
+          </property>
+          <property name="placeholderText">
+           <string>••••••••</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="signin">
+          <property name="minimumSize">
+           <size>
+            <width>380</width>
+            <height>45</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>Sign In</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <spacer name="vs2">
+      <property name="orientation">
+       <enum>Qt::Vertical</enum>
+      </property>
+      <property name="sizeHint" stdset="0">
+       <size>
+        <width>20</width>
+        <height>40</height>
+       </size>
+      </property>
+     </spacer>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
